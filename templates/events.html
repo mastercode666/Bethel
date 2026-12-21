@@ -1,0 +1,366 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+  EVENTS PAGE  -  url: /events/
+  Data comes from the backend (see events_backend.py). Events are added in
+  /admin/ > Events. Context: events, next_event, past_events, categories.
+{% endcomment %}
+
+{% block title %}Matukio · Events | Bethel Bible Church{% endblock %}
+{% block meta_description %}Matukio na ratiba ya Bethel Bible Church, Kigamboni Mgomba, Tunduru. Upcoming events, services, prayer nights and gatherings. Karibu!{% endblock %}
+{% block header_class %}over-hero{% endblock %}
+
+{% block content %}
+
+<div class="ev-progress" id="evProgress" aria-hidden="true"></div>
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="rays" aria-hidden="true"></div>
+  <div class="dust" id="evDust" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Karibu &middot; Join Us</div>
+      <h1>Matukio<em>Upcoming Events</em></h1>
+      <p>Njoo ushiriki nasi katika ibada, maombi na ushirika. Come and be part of what God is doing at Bethel.</p>
+    </div>
+  </div>
+</section>
+
+{% if next_event %}
+<!-- ================= NEXT EVENT + COUNTDOWN ================= -->
+<div class="ev-next">
+  <div class="wrap">
+    <div class="ev-next-card reveal zoom">
+      <div class="ev-next-info">
+        <span class="ev-tag">Tukio Lijalo &middot; Next Event</span>
+        <h2>{{ next_event.title }}</h2>
+        {% if next_event.title_sw %}<p class="ev-sw">{{ next_event.title_sw }}</p>{% endif %}
+        {% if next_event.description %}<p>{{ next_event.description|truncatewords:28 }}</p>{% endif %}
+        <div class="ev-facts">
+          <div><b>Tarehe &middot; Date</b><span>{{ next_event.sw_weekday }}, {{ next_event.date.day }} {{ next_event.sw_month }}</span></div>
+          {% if next_event.start_time %}<div><b>Saa &middot; Time</b><span>{{ next_event.start_time|time:"g:i A" }}</span></div>{% endif %}
+          {% if next_event.location %}<div><b>Mahali &middot; Place</b><span>{{ next_event.location }}</span></div>{% endif %}
+        </div>
+      </div>
+      <div class="ev-count" id="evCountdown" data-start="{{ next_event.start_iso }}" role="timer" aria-label="Countdown to {{ next_event.title }}">
+        <div class="ev-unit"><span class="n" data-u="d">00</span><small>Siku &middot; Days</small></div>
+        <div class="ev-unit"><span class="n" data-u="h">00</span><small>Saa &middot; Hours</small></div>
+        <div class="ev-unit"><span class="n" data-u="m">00</span><small>Dakika &middot; Min</small></div>
+        <div class="ev-unit"><span class="n" data-u="s">00</span><small>Sekunde &middot; Sec</small></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endif %}
+
+<!-- ================= EVENT CALENDAR ================= -->
+<section class="ev-section" id="calendar">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Ratiba &middot; Event Calendar</div>
+      <h2 class="title">Matukio Yajayo</h2>
+      <p class="lead">Weka tarehe hizi kwenye kalenda yako. Save the dates and invite a friend, everyone is welcome at Bethel.</p>
+    </div>
+
+    {% if events %}
+
+    {% if categories|length > 1 %}
+    <div class="ev-filter reveal" role="group" aria-label="Filter events">
+      <button type="button" class="ev-chip on" data-cat="all" aria-pressed="true">Zote &middot; All</button>
+      {% for value, label in categories %}
+      <button type="button" class="ev-chip" data-cat="{{ value }}" aria-pressed="false">{{ label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="ev-timeline" id="evTimeline">
+      <div class="ev-line" aria-hidden="true"><i></i></div>
+
+      {% regroup events by month_key as months %}
+      {% for month in months %}
+      <div class="ev-month"><span>{{ month.list.0.sw_month }} {{ month.list.0.date.year }} &middot; {{ month.list.0.date|date:"F" }}</span></div>
+
+      {% for e in month.list %}
+      <article class="ev-item" id="event-{{ e.pk }}" data-cat="{{ e.category }}"
+               data-title="{{ e.title }}" data-start="{{ e.start_iso }}" data-end="{{ e.end_iso }}"
+               data-loc="{{ e.location }}" data-desc="{{ e.description|truncatechars:240 }}">
+        <div class="ev-card" data-cat="{{ e.category }}">
+          {% if e.is_featured %}<span class="pin">Maalum &middot; Featured</span>{% endif %}
+          {% if e.image %}<div class="ev-img"><img src="{{ e.image.url }}" alt="{{ e.title }}" loading="lazy"></div>{% endif %}
+          <div class="ev-body">
+            <div class="a-meta">
+              <span class="a-badge">{{ e.get_category_display }}</span>
+              <span class="ev-left">{% if e.days_left == 0 %}Leo &middot; Today{% elif e.days_left == 1 %}Kesho &middot; Tomorrow{% else %}Siku {{ e.days_left }} zimebaki &middot; {{ e.days_left }} days{% endif %}</span>
+            </div>
+            <h3>{{ e.title }}</h3>
+            {% if e.title_sw %}<p class="ev-sw">{{ e.title_sw }}</p>{% endif %}
+            {% if e.description %}<p>{{ e.description|truncatewords:34 }}</p>{% endif %}
+            <div class="min-meta">
+              <div><b>Tarehe &middot; Date</b><span>{{ e.sw_weekday }}, {{ e.date.day }} {{ e.sw_month }}</span></div>
+              {% if e.start_time %}<div><b>Saa &middot; Time</b><span>{{ e.start_time|time:"g:i A" }}{% if e.end_time %} &ndash; {{ e.end_time|time:"g:i A" }}{% endif %}</span></div>{% endif %}
+              {% if e.location %}<div><b>Mahali &middot; Place</b><span>{{ e.location }}</span></div>{% endif %}
+            </div>
+            <div class="ev-actions">
+              <button type="button" class="btn btn-dark btn-sm" data-cal>Weka Kalenda</button>
+              <button type="button" class="btn btn-link on-light" data-share>Share &middot; Shiriki</button>
+            </div>
+          </div>
+        </div>
+        <div class="ev-node" aria-hidden="true"><span class="d">{{ e.date|date:"d" }}</span><span class="m">{{ e.sw_month_abbr }}</span></div>
+      </article>
+      {% endfor %}
+      {% endfor %}
+    </div>
+
+    <div class="a-empty" id="evEmpty" hidden>
+      <h3>Hakuna tukio hapa &middot; Nothing here yet</h3>
+      <p>Jaribu kategoria nyingine. Try another category.</p>
+    </div>
+
+    {% else %}
+    <div class="a-empty reveal">
+      <h3>Hakuna matukio kwa sasa &middot; No upcoming events</h3>
+      <p>Tafadhali rudi tena hivi karibuni, au jiunge nasi Jumapili. Please check back soon, or join us this Sunday.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================= TYPOGRAPHIC STRIP ================= -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Karibu</span><span>Ibada</span><span>Maombi</span><span>Ushirika</span><span>Furaha</span><span>Baraka</span>
+    <span>Karibu</span><span>Ibada</span><span>Maombi</span><span>Ushirika</span><span>Furaha</span><span>Baraka</span>
+  </div>
+</div>
+
+{% if past_events %}
+<!-- ================= PAST EVENTS ================= -->
+<section class="ev-past">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Kumbukumbu &middot; Memories</div>
+      <h2 class="title">Matukio Yaliyopita</h2>
+      <p class="lead">Tunamshukuru Mungu kwa kila tukio. We thank God for every gathering.</p>
+    </div>
+    <div class="ev-past-grid">
+      {% for e in past_events %}
+      <div class="ev-p reveal {% cycle '' 'd1' 'd2' %}">
+        <time datetime="{{ e.date|date:'Y-m-d' }}"><b>{{ e.date|date:"d" }}</b><span>{{ e.sw_month_abbr }} {{ e.date.year }}</span></time>
+        <div>
+          <h4>{{ e.title }}</h4>
+          <p>{{ e.get_category_display }}{% if e.location %} &middot; {{ e.location }}{% endif %}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ================= CTA BAND ================= -->
+<section class="cta-band on-dark">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Usikose &middot; Don&rsquo;t Miss Out</div>
+      <h2 class="title">Tuonane Bethel</h2>
+      <p class="lead">Tutafurahi kukuona. We would love to see you at our next gathering.</p>
+    </div>
+    <div class="cta-grid">
+      <div class="cta-card reveal"><div class="cta-num">I</div><h3>Tembelea Kanisa</h3><p>Plan a visit. Find our address, service times and what to expect on your first Sunday.</p><a href="/contact/" class="btn btn-primary">Visit Us</a></div>
+      <div class="cta-card reveal d1"><div class="cta-num">II</div><h3>Ombi la Maombi</h3><p>Share what is on your heart. Timu yetu ya maombi itasimama nawe.</p><a href="/prayer/" class="btn btn-outline">Request Prayer</a></div>
+      <div class="cta-card reveal d2"><div class="cta-num">III</div><h3>Huduma Zetu</h3><p>Discover Watoto, Vijana, Wamama and the Praise &amp; Worship Team.</p><a href="/ministries/" class="btn btn-outline">Our Ministries</a></div>
+    </div>
+  </div>
+</section>
+
+<div class="ev-toast" id="evToast" role="status" aria-live="polite"></div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- scroll progress bar + timeline line that draws itself ---------- */
+  var bar = $('#evProgress'), tl = $('#evTimeline'), line = tl && $('.ev-line i', tl), ticking = false;
+  function update() {
+    ticking = false;
+    var h = document.documentElement.scrollHeight - innerHeight;
+    if (bar) bar.style.transform = 'scaleX(' + (h > 0 ? scrollY / h : 0) + ')';
+    if (tl && line) {
+      var r = tl.getBoundingClientRect();
+      var p = Math.max(0, Math.min(1, (innerHeight * 0.65 - r.top) / r.height));
+      line.style.transform = 'scaleY(' + p + ')';
+    }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  update();
+
+  /* ---------- hero golden dust ---------- */
+  var dust = $('#evDust');
+  if (dust && !reduce) {
+    for (var i = 0; i < 34; i++) {
+      var s = document.createElement('i'), sz = 2 + Math.random() * 4;
+      s.style.left = Math.random() * 100 + '%';
+      s.style.width = s.style.height = sz + 'px';
+      s.style.animationDuration = (9 + Math.random() * 12) + 's';
+      s.style.animationDelay = (-Math.random() * 20) + 's';
+      dust.appendChild(s);
+    }
+  }
+
+  /* ---------- live countdown ---------- */
+  var cd = $('#evCountdown');
+  if (cd) {
+    var start = new Date(cd.getAttribute('data-start')).getTime(), els = {}, last = {}, timer, done = false;
+    $$('[data-u]', cd).forEach(function (e) { els[e.getAttribute('data-u')] = e; });
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    var tick = function () {
+      var diff = start - Date.now();
+      if (diff <= 0) {
+        done = true; clearInterval(timer);
+        cd.innerHTML = '<div class="ev-live"><span>Imeanza!</span><small>Happening now</small></div>';
+        return;
+      }
+      var s = Math.floor(diff / 1000);
+      var v = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+      Object.keys(v).forEach(function (k) {
+        var t = pad(v[k]);
+        if (last[k] !== t) {
+          els[k].textContent = t;
+          if (last[k] !== undefined && !reduce) { els[k].classList.remove('tick'); void els[k].offsetWidth; els[k].classList.add('tick'); }
+          last[k] = t;
+        }
+      });
+    };
+    tick();
+    if (!done) timer = setInterval(tick, 1000);
+  }
+
+  /* ---------- timeline: reveal, alternate sides, filter ---------- */
+  var items = $$('.ev-item'), months = $$('.ev-month'), empty = $('#evEmpty');
+
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    var n = 0;
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target;
+      el.style.setProperty('--d', (n++ * 90) + 'ms');
+      el.classList.add('in');
+      io.unobserve(el);
+      setTimeout(function () { el.style.setProperty('--d', '0ms'); }, 1800);
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' }) : null;
+
+  function watch(el) { if (io) io.observe(el); else el.classList.add('in'); }
+
+  function layout() {
+    var n = 0;
+    items.forEach(function (it) { if (!it.hidden) { it.classList.toggle('alt', n % 2 === 1); n++; } });
+    months.forEach(function (m) {
+      var show = false, el = m.nextElementSibling;
+      while (el && !el.classList.contains('ev-month')) {
+        if (el.classList.contains('ev-item') && !el.hidden) { show = true; break; }
+        el = el.nextElementSibling;
+      }
+      m.hidden = !show;
+    });
+    if (empty) empty.hidden = n > 0;
+    return n;
+  }
+
+  layout();
+  items.concat(months).forEach(watch);
+
+  var chips = $$('.ev-chip'), busy = false;
+  chips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      if (busy || chip.classList.contains('on')) return;
+      chips.forEach(function (c) { c.classList.remove('on'); c.setAttribute('aria-pressed', 'false'); });
+      chip.classList.add('on'); chip.setAttribute('aria-pressed', 'true');
+      var cat = chip.getAttribute('data-cat');
+      busy = true;
+      items.forEach(function (it) { if (!it.hidden) it.classList.add('leaving'); });
+      setTimeout(function () {
+        items.forEach(function (it) {
+          var show = cat === 'all' || it.getAttribute('data-cat') === cat;
+          it.hidden = !show;
+          it.classList.remove('leaving', 'in');
+          if (io) io.unobserve(it);
+        });
+        months.forEach(function (m) { m.classList.remove('in'); if (io) io.unobserve(m); });
+        layout();
+        items.forEach(function (it) { if (!it.hidden) watch(it); });
+        months.forEach(function (m) { if (!m.hidden) watch(m); });
+        busy = false;
+        onScroll();
+      }, reduce ? 0 : 300);
+    });
+  });
+
+  /* ---------- spotlight + 3D tilt on cards ---------- */
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $$('.ev-card').forEach(function (card) {
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+        card.style.transform = 'perspective(900px) rotateX(' + ((y / r.height - 0.5) * -4) + 'deg) rotateY(' + ((x / r.width - 0.5) * 4) + 'deg)';
+      });
+      card.addEventListener('mouseleave', function () { card.style.transform = ''; });
+    });
+  }
+
+  /* ---------- add to calendar (.ics) + share ---------- */
+  var toast = $('#evToast'), toastTimer;
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add('show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2600);
+  }
+  function esc(s) { return String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;'); }
+  function stamp(iso) { return iso.replace(/[-:]/g, '').slice(0, 15); }
+
+  document.addEventListener('click', function (e) {
+    var cal = e.target.closest('[data-cal]'), sh = e.target.closest('[data-share]');
+    if (!cal && !sh) return;
+    var it = e.target.closest('.ev-item');
+    if (!it) return;
+    var title = it.getAttribute('data-title');
+
+    if (cal) {
+      var ics = [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Bethel Bible Church//Events//EN', 'BEGIN:VEVENT',
+        'UID:' + it.id + '@bethel',
+        'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z',
+        'DTSTART;TZID=Africa/Dar_es_Salaam:' + stamp(it.getAttribute('data-start')),
+        'DTEND;TZID=Africa/Dar_es_Salaam:' + stamp(it.getAttribute('data-end')),
+        'SUMMARY:' + esc(title),
+        'LOCATION:' + esc(it.getAttribute('data-loc')),
+        'DESCRIPTION:' + esc(it.getAttribute('data-desc')),
+        'END:VEVENT', 'END:VCALENDAR'
+      ].join('\r\n');
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      a.download = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      say('Imeongezwa \u00b7 Added to calendar');
+    } else {
+      var url = location.origin + location.pathname + '#' + it.id;
+      if (navigator.share) {
+        navigator.share({ title: title, text: title + ' \u2014 Bethel Bible Church', url: url }).catch(function () {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(function () { say('Kiungo kimenakiliwa \u00b7 Link copied'); });
+      }
+    }
+  });
+})();
+</script>
+{% endblock %}

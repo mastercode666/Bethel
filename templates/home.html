@@ -1,0 +1,324 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+  PICTURES live in static/img/ : img1-3 hero + backgrounds, img6-8 "Life at Bethel", img9-14 gallery.
+  Managed in /admin/ : Leaders, Words of the day, Announcements.
+{% endcomment %}
+
+{% block title %}Bethel Bible Church {% endblock %}
+{% block meta_description %}Welcome to Bethel Bible Church, Kigamboni Mgomba, Tunduru District. Today's Word, announcements from the pastor, our leaders and moments from church life. Karibu!{% endblock %}
+{% block body_class %}locked pre home-page{% endblock %}
+{% block header_class %}over-hero{% endblock %}
+
+
+{# ================= OPENING FILM ================= #}
+{% block intro %}
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('bbc_intro')){document.documentElement.classList.add('skip-intro');}}catch(e){}</script>
+<div id="intro" aria-label="Opening">
+  <div class="rays"></div>
+  <div class="stars" id="stars"></div>
+  <div class="intro-inner">
+    <svg class="cross-draw" viewBox="0 0 90 130" aria-hidden="true"><path d="M45 6 V124 M12 40 H78"/></svg>
+    <div class="intro-name" id="introName" aria-label="Bethel Bible Church"></div>
+    <div class="intro-sub">KIGAMBONI MGOMBA &nbsp;&bull;&nbsp; TUNDURU</div>
+    <div class="intro-verse">&ldquo;Karibu &mdash;Nilifurahia walipo niambia twende nyumbani kwa Bwana.&rdquo;</div>
+  </div>
+  <button class="skip" id="skip" type="button">SKIP &#9656;</button>
+  <div class="progress"></div>
+</div>
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO (slideshow: img1, img2, img3) ================= -->
+<section class="hero" id="home">
+  <div class="hero-slides" id="heroSlides">
+    <img class="slide active" src="{% static 'img/img1.JPEG' %}" alt="" decoding="async">
+    <img class="slide" src="{% static 'img/img2.JPEG' %}" alt="" decoding="async">
+    <img class="slide" src="{% static 'img/img3.JPEG' %}" alt="" decoding="async">
+  </div>
+  <div class="dust" id="dust"></div>
+  <div class="wrap">
+    <div class="kicker">KARIBU &middot; WELCOME TO THE HOUSE OF GOD</div>
+    <h1>Bethel Bible Church<em>Nyumba ya Mungu, Nyumba Yetu</em></h1>
+    <p class="verse">&ldquo;Humwinua fukara kutoka mavumbini; humnyanyua maskini kutoka unyonge wake.&rdquo; &mdash; Zaburi 113:7</p>
+    
+  </div>
+  <div class="hero-dots" id="heroDots" aria-hidden="true"></div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<!-- ================= SERVICE TIMES BAR ================= -->
+<div class="quickbar" id="times">
+  <div class="wrap">
+    <div class="quick-grid reveal">
+      <div class="q-item"><span class="q-day">SUNDAY</span><b>Morning Worship</b><span class="q-time">8:00 AM</span></div>
+      <div class="q-item"><span class="q-day">SUNDAY</span><b>Sunday School</b><span class="q-time">11:00 AM</span></div>
+      <div class="q-item"><span class="q-day">WEDNESDAY</span><b>Bible Study</b><span class="q-time">5:00 PM</span></div>
+      <div class="q-item"><span class="q-day">FRIDAY</span><b>Prayer Night</b><span class="q-time">6:00 PM</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LIFE AT BETHEL (pictures img6, img7, img8) ================= -->
+<section class="recap" id="recap">
+  <div class="wrap">
+    <div class="recap-head reveal">
+      <div class="eyebrow">Karibu sana</div>
+      <h2 class="title">Katika Ushirika wetu</h2>
+      <p class="lead">Bethel means &ldquo;House of God&rdquo;. In Kigamboni Mgomba, Tunduru District, we are a family of believers who worship, learn and serve together. Here is a glimpse of what is happening.</p>
+    </div>
+
+    <div class="rec-row">
+      <div class="rec-pic">
+        <div class="pic reveal wipe"><img class="img" data-speed="0.08" src="{% static 'img/img6.JPEG' %}" alt="" loading="lazy"></div>
+        <span class="rec-num">01</span>
+      </div>
+      <div class="rec-text reveal right">
+        <span class="kick">Every Sunday</span>
+        <h3>Worship Together</h3>
+        <p>We gather to sing, to pray and to open the Scriptures. Come as you are and meet with God among His people.</p>
+        <a class="btn btn-link on-light" href="/services/">Service Times</a>
+      </div>
+    </div>
+    <div class="rec-row">
+      <div class="rec-pic">
+        <div class="pic reveal wipe"><img class="img" data-speed="0.08" src="{% static 'img/img4.JPEG' %}" alt="" loading="lazy"></div>
+        <span class="rec-num">02</span>
+      </div>
+      <div class="rec-text reveal left">
+        <span class="kick">Through the Week</span>
+        <h3>The Word and Prayer</h3>
+        <p>Bible study and prayer nights help us grow in faith and carry one another&rsquo;s burdens during the week.</p>
+        <a class="btn btn-link on-light" href="/services/">Join a Gathering</a>
+      </div>
+    </div>
+    <div class="rec-row">
+      <div class="rec-pic">
+        <div class="pic reveal wipe"><img class="img" data-speed="0.08" src="{% static 'img/img12.JPEG' %}" alt="" loading="lazy"></div>
+        <span class="rec-num">03</span>
+      </div>
+      <div class="rec-text reveal right">
+        <span class="kick">In Our Community</span>
+        <h3>Serving Tunduru</h3>
+        <p>Our members reach out to neighbours across Kigamboni Mgomba and Tunduru with encouragement and practical help.</p>
+        <a class="btn btn-link on-light" href="/ministries/">Our Ministries</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TYPOGRAPHIC STRIP ================= -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-track">
+    <span>Worship</span><span>The Word</span><span>Prayer</span><span>Fellowship</span><span>Service</span><span>Karibu</span>
+    <span>Worship</span><span>The Word</span><span>Prayer</span><span>Fellowship</span><span>Service</span><span>Karibu</span>
+  </div>
+</div>
+
+<!-- ================= WORD OF THE DAY (posted by the pastor in /admin/) ================= -->
+<section class="word on-dark" id="word">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Neno la Leo &middot; Word of the Day</div>
+      <h2 class="title">NENO la siku</h2>
+      <p class="lead">{{ word.date|default:today|date:"l, j F Y" }}</p>
+    </div>
+
+    <figure class="word-card reveal zoom">
+      <div class="quote-mark" aria-hidden="true">&ldquo;</div>
+      <blockquote>{{ word.verse_text|default:"Thy word is a lamp unto my feet, and a light unto my path." }}</blockquote>
+      <figcaption><cite>{{ word.reference|default:"Psalm 119:105" }}</cite><span class="tr">{{ word.translation|default:"KJV" }}</span></figcaption>
+
+      {% if word.reflection %}
+      <div class="reflection">
+        <b>From the Pastor</b>
+        <p>{{ word.reflection|linebreaksbr }}</p>
+      </div>
+      {% endif %}
+
+      <div class="word-actions">
+        <button type="button" class="btn btn-outline" id="shareWord" data-text="&ldquo;{{ word.verse_text|default:"Thy word is a lamp unto my feet, and a light unto my path." }}&rdquo; &mdash; {{ word.reference|default:"Psalm 119:105" }} ({{ word.translation|default:"KJV" }})"><span>Share This Word</span></button>
+        <a href="#announcements" class="btn btn-link">Tangazo jipya</a>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= ANNOUNCEMENTS (posted by the pastor in /admin/) ================= -->
+<section class="announce" id="announcements">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">From the Pastor&rsquo;s Desk</div>
+      <h2 class="title">Matangazo</h2>
+      <p class="lead">News, reminders and invitations for the Bethel family.</p>
+    </div>
+
+    {% if announcements %}
+    <div class="a-grid">
+      {% for a in announcements %}
+      <article class="a-card reveal {% cycle '' 'd1' 'd2' %}" data-cat="{{ a.category }}">
+        {% if a.is_pinned %}<span class="pin">Pinned</span>{% endif %}
+        <div class="a-meta">
+          <span class="a-badge">{{ a.get_category_display }}</span>
+          <time datetime="{{ a.created_at|date:'Y-m-d' }}">{{ a.created_at|date:"j M Y" }}</time>
+        </div>
+        <h3>{{ a.title }}</h3>
+        <div class="a-body">{{ a.message|linebreaks }}</div>
+        {% if a.event_date %}<div class="a-event"><b>Date</b> {{ a.event_date|date:"l, j F Y" }}</div>{% endif %}
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="a-empty reveal">
+      <h3>No announcements right now</h3>
+      <p>Please check back soon, or join us on Sunday for the latest news.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================= OUR LEADERS (managed in /admin/ > Leaders) ================= -->
+<section class="leaders" id="leaders">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">WATUMISHI KATIKA NYUMBA YA BWANA</div>
+      <h2 class="title">Viongozi wetu</h2>
+      <p class="lead">"Mtumishi anayempenda Mungu, anapenda watu na kuwaongoza wengine kwa upendo"</p>
+    </div>
+
+    {% if leaders %}
+    <div class="l-grid">
+      {% for l in leaders %}
+      <article class="leader reveal {% cycle '' 'd1' 'd2' 'd3' %}">
+        <div class="portrait">
+          <div class="pic reveal wipe">
+            {% if l.photo %}
+            <img src="{{ l.photo.url }}" alt="{{ l.name }}, {{ l.position }}" loading="lazy">
+            {% else %}
+            <span class="initials" aria-hidden="true">{{ l.initials }}</span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="l-text">
+          <span class="role">{{ l.position }}</span>
+          <h3>{{ l.name }}</h3>
+          {% if l.bio %}<p>{{ l.bio }}</p>{% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="a-empty reveal">
+      <h3>Our leaders are coming soon</h3>
+      <p>Please check back shortly.</p>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- ================= GALLERY (img9 - img14; copy a block to add more) ================= -->
+<section class="gallery on-dark" id="gallery">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Moments of Grace</div>
+      <h2 class="title">The Bethel Gallery</h2>
+      <p class="lead">Worship, fellowship and joyful days together.</p>
+    </div>
+
+    <div class="g-grid">
+      <figure class="g-item reveal zoom " tabindex="0" role="button" aria-label="Open photo 1">
+        <img src="{% static 'img/img9.JPEG' %}" alt="Bethel Bible Church photo 1" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+      <figure class="g-item reveal zoom d1" tabindex="0" role="button" aria-label="Open photo 2">
+        <img src="{% static 'img/img10.JPEG' %}" alt="Bethel Bible Church photo 2" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+      <figure class="g-item reveal zoom d2" tabindex="0" role="button" aria-label="Open photo 3">
+        <img src="{% static 'img/img11.JPEG' %}" alt="Bethel Bible Church photo 3" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+      <figure class="g-item reveal zoom " tabindex="0" role="button" aria-label="Open photo 4">
+        <img src="{% static 'img/img12.JPEG' %}" alt="Bethel Bible Church photo 4" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+      <figure class="g-item reveal zoom d1" tabindex="0" role="button" aria-label="Open photo 5">
+        <img src="{% static 'img/img13.JPEG' %}" alt="Bethel Bible Church photo 5" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+      <figure class="g-item reveal zoom d2" tabindex="0" role="button" aria-label="Open photo 6">
+        <img src="{% static 'img/img14.JPEG' %}" alt="Bethel Bible Church photo 6" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+      <figure class="g-item reveal zoom d3" tabindex="0" role="button" aria-label="Open photo 7">
+        <img src="{% static 'img/img15.JPEG' %}" alt="Bethel Bible Church photo 7" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+      <figure class="g-item reveal zoom d4" tabindex="0" role="button" aria-label="Open photo 8">
+        <img src="{% static 'img/img16.JPEG' %}" alt="Bethel Bible Church photo 8" loading="lazy">
+        <figcaption>View</figcaption>
+      </figure>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUR CHURCH FAMILY ================= -->
+<section class="family" id="family">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Kanisa Letu </div>
+      <h2 class="title">Growing Together in Faith</h2>
+      <p class="lead">Kila sura miongoni mwetu, ina hadithi yake. Asante kwa kuwa nanyi miongoni mwetu.</p>
+    </div>
+    <div class="stats">
+      <div class="stat reveal ">
+        <div class="num"><b data-count="30">0</b>+</div>
+        <span>Church Members</span>
+      </div>
+      <div class="stat reveal d1">
+        <div class="num"><b data-count="6">0</b>+</div>
+        <span>Families</span>
+      </div>
+      <div class="stat reveal d2">
+        <div class="num"><b data-count="1">0</b></div>
+        <span>Years of Ministry</span>
+      </div>
+      <div class="stat reveal d3">
+        <div class="num"><b data-count="3">0</b></div>
+        <span>Active Ministries</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="cta-band on-dark">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Karibu sana</div>
+      <h2 class="title">Fanya maamuzi sasa.</h2>
+      <p class="lead">Visit us, ask for prayer, or support the work of the church.</p>
+    </div>
+    <div class="cta-grid">
+      <div class="cta-card reveal"><div class="cta-num">I</div><h3>Tembelea</h3><p>Jua mahali tulipo, muda wetu wa ibada na Mafundisho.</p><a href="/contact/" class="btn btn-primary">Visit Us</a></div>
+      <div class="cta-card reveal d1"><div class="cta-num">II</div><h3>Huduma ya Maombezi</h3><p>Kuwa huru kushea na sisi unachokipitia tutakukumbuka kwenye maombi.</p><a href="/contact/" class="btn btn-outline">Tuma</a></div>
+      <div class="cta-card reveal d2"><div class="cta-num">III</div><h3>Support the Church</h3><p>Shiriki katika utumishi wa kanisa kwa chochote ulichonacho.</p><a href="/payment/" class="btn btn-outline">Donate</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIGHTBOX ================= -->
+<div class="lb" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Photo viewer">
+  <button class="lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+  <figure class="lb-fig">
+    <img class="lb-img" src="" alt="">
+    <figcaption><span class="lb-cap"></span><span class="lb-count"></span></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next photo">&rsaquo;</button>
+</div>
+
+{% endblock %}

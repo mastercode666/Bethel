@@ -1,0 +1,89 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Bethel Bible Church{% endblock %}</title>
+<meta name="description" content="{% block meta_description %}Bethel Bible Church, Kigamboni Mgomba, Tunduru District. A house of prayer, the Word and family. Karibu!{% endblock %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+{% block extra_css %}{% endblock %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+
+{% block intro %}{% endblock %}
+
+<!-- ================= HEADER ================= -->
+{% url 'home' as home_url %}
+<header id="hdr" class="{% block header_class %}{% endblock %}">
+  <div class="wrap nav">
+    <a href="{% url 'home' %}" class="logo" aria-label="Bethel Bible Church home">
+      <span class="logo-mark">
+        {# LOGO PLACEHOLDER: save your logo as static/images/logo.JPEG and it replaces the cross automatically #}
+        <img class="logo-img" src="{% static 'img/logo.JPEG' %}" alt="Bethel Bible Church logo" onerror="this.remove()">
+        <svg viewBox="0 0 34 44" fill="none" stroke="#c9a24b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 3v38M5 15h24"/><circle cx="17" cy="15" r="3.2" fill="#c9a24b" stroke="none"/></svg>
+      </span>
+      <span class="logo-text"><b>BETHEL</b><small>Bible Church</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        {# Each page is its own file. Change these paths to {% url 'name' %} once the page exists. #}
+        <li><a href="{% url 'home' %}" class="{% if request.path == home_url %}active{% endif %}">Home</a></li>
+        <li><a href="{% url 'services' %}" class="{% if request.path == services_url %}active{% endif %}">Activities</a></li>
+        <li><a href="{% url 'ministries' %}" class="{% if request.path == ministries_url %}active{% endif %}">Ministries</a></li>
+        <li><a href="{% url 'events' %}" class="{% if request.path == events_url %}active{% endif %}">Events</a></li>
+        <li><a href="{% url 'about' %}" class="{% if request.path == about_url  %}active{% endif %}">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{% block content %}{% endblock %}
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <a href="{% url 'home' %}" class="logo" style="margin-bottom:16px">
+          <span class="logo-mark">
+            <img class="logo-img" src="{% static 'img/logo.JPEG' %}" alt="" onerror="this.remove()">
+            <svg viewBox="0 0 34 44" fill="none" stroke="#c9a24b" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 3v38M5 15h24"/><circle cx="17" cy="15" r="3.2" fill="#c9a24b" stroke="none"/></svg>
+          </span>
+          <span class="logo-text"><b>BETHEL</b><small>Bible Church</small></span>
+        </a>
+        <p>Nyumba ya Maombi, NENO na Ushirika | Kigamboni Mgomba, Tunduru District, Ruvuma, Tanzania.</p>
+      </div>
+      <div>
+        <h5>EXPLORE</h5>
+        <ul>
+          <li><a href="/about/">About Us</a></li>
+          <li><a href="/services/">Activities</a></li>
+          <li><a href="/ministries/">Ministries</a></li>
+          <li><a href="/events/">Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>CONNECT</h5>
+        <ul>
+          <li><a href="/contact/">Tembelea</a></li>
+          <li><a href="/contact/">Huduma ya Maombi</a></li>
+          <li><a href="/payment/">Donate</a></li>
+          <li><a href="/admin/">Pastor's Desk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; {% now "Y" %} Bethel Bible Church&middot; &ldquo;Developed by Easydev&rdquo;</div>
+  </div>
+</footer>
+
+<script src="{% static 'js/main.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

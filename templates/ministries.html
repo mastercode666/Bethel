@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% comment %}
+  MINISTRIES PAGE  -  url: /ministries/
+  To change the days and times, edit the "When" line of each ministry below.
+{% endcomment %}
+
+{% block title %}Ministries | Bethel Bible Church{% endblock %}
+{% block meta_description %}Meet the ministries of Bethel Bible Church, Kigamboni Mgomba, Tunduru: Watoto, Vijana, Wamama and the Praise and Worship Team. There is a place for everyone. Karibu!{% endblock %}
+{% block header_class %}over-hero{% endblock %}
+
+{% block content %}
+
+<!-- ================= PAGE HERO ================= -->
+<section class="page-hero">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Serve &middot; Grow &middot; Belong</div>
+      <h1>Our Ministries</h1>
+      <p>&ldquo;Basi ninyi mmekuwa mwili wa Kristo, na kila mmoja wenu akiwa kiungo cha mwili huo.&rdquo; &mdash; 1 Wakorintho 12:27</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUICK LINKS (overlaps the hero) ================= -->
+<div class="quickbar">
+  <div class="wrap">
+    <div class="quick-grid reveal" role="group" aria-label="Jump to a ministry">
+      <a href="#watoto" class="q-item"><span class="q-day">01</span><b>Watoto</b><span class="min-sub">Children&rsquo;s Ministry</span></a>
+      <a href="#vijana" class="q-item"><span class="q-day">02</span><b>Vijana</b><span class="min-sub">Youth Ministry</span></a>
+      <a href="#wamama" class="q-item"><span class="q-day">03</span><b>Wamama</b><span class="min-sub">Women&rsquo;s Ministry</span></a>
+      <a href="#praise" class="q-item"><span class="q-day">04</span><b>Praise &amp; Worship</b><span class="min-sub">Worship Team</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= INTRO ================= -->
+<section class="recap" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">One Body, Many Parts</div>
+      <h2 class="title">Hapa ni mahali sahihi kwako</h2>
+      <p class="lead">Kila mtu ana karama ambayo Mungu ameweka ndani yake, una huduma gani angependa kutumika pamoja nasi? Karibu!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 WATOTO ================= -->
+<section class="ministry" id="watoto">
+  <div class="wrap">
+    <div class="min-row">
+      <div class="min-pic reveal zoom">
+        <div class="min-visual">
+          <span class="min-num">01</span>
+          <img src="{% static 'img/img17.JPEG' %}" alt="Watoto Ministry" loading="lazy">
+          <blockquote>&ldquo;Suffer the little children to come unto me, and forbid them not: for of such is the kingdom of God.&rdquo;<cite>MARK 10:14</cite></blockquote>
+        </div>
+      </div>
+      <div class="rec-text reveal right">
+        <span class="kick">01 &middot; Children&rsquo;s Ministry</span>
+        <h3>Watoto</h3>
+        <p>Every child at Bethel is welcomed, known and loved. Our children learn the Bible through stories, songs and memory verses in a safe and joyful setting, and are taught from their earliest years to know Jesus.</p>
+        <ul class="min-list">
+          <li>Bible stories and memory verses</li>
+          <li>Songs, games and drama</li>
+          <li>Sunday School for every age group</li>
+        </ul>
+        <div class="min-meta">
+          <div><b>Who</b><span>Children</span></div>
+          <div><b>When</b><span>Sundays, Sunday School</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 VIJANA ================= -->
+<section class="ministry alt" id="vijana">
+  <div class="wrap">
+    <div class="min-row flip">
+      <div class="min-pic reveal zoom">
+        <div class="min-visual">
+          <span class="min-num">02</span>
+            <img src="{% static 'img/img18.JPEG' %}" alt="Vijana Ministry" loading="lazy">
+          <blockquote>&ldquo;Let no man despise thy youth; but be thou an example of the believers, in word, in conversation, in charity, in spirit, in faith, in purity.&rdquo;<cite>1 TIMOTHY 4:12</cite></blockquote>
+        </div>
+      </div>
+      <div class="rec-text reveal left">
+        <span class="kick">02 &middot; Youth Ministry</span>
+        <h3>Vijana</h3>
+        <p>Our young people are not only the church of tomorrow, they are the strength of the church today. Vijana come together to study the Word, build godly friendships and discover the purpose God has for their lives.</p>
+        <ul class="min-list">
+          <li>Bible study and open discussion</li>
+          <li>Mentoring, fellowship and encouragement</li>
+          <li>Outreach and service in our community</li>
+        </ul>
+        <div class="min-meta">
+          <div><b>Who</b><span>Young people</span></div>
+          <div><b>When</b><span>Weekly gathering</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 WAMAMA ================= -->
+<section class="ministry" id="wamama">
+  <div class="wrap">
+    <div class="min-row">
+      <div class="min-pic reveal zoom">
+        <div class="min-visual">
+          <span class="min-num">03</span>
+            <img src="{% static 'img/img19.JPEG' %}" alt="Wamama Ministry" loading="lazy">
+          <blockquote>&ldquo;Favour is deceitful, and beauty is vain: but a woman that feareth the LORD, she shall be praised.&rdquo;<cite>PROVERBS 31:30</cite></blockquote>
+        </div>
+      </div>
+      <div class="rec-text reveal right">
+        <span class="kick">03 &middot; Women&rsquo;s Ministry</span>
+        <h3>Wamama</h3>
+        <p>A circle of prayer, friendship and encouragement for women of every age. Wamama stand together in faith, support one another through every season of life and reach out to families in need.</p>
+        <ul class="min-list">
+          <li>Prayer and Bible study</li>
+          <li>Visiting and caring for the sick and for families in need</li>
+          <li>Fellowship and teaching on faith and family</li>
+        </ul>
+        <div class="min-meta">
+          <div><b>Who</b><span>Women of all ages</span></div>
+          <div><b>When</b><span>Weekly fellowship</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 PRAISE AND WORSHIP ================= -->
+<section class="ministry alt" id="praise">
+  <div class="wrap">
+    <div class="min-row flip">
+      <div class="min-pic reveal zoom">
+        <div class="min-visual">
+          <span class="min-num">04</span>
+            <img src="{% static 'img/img20.JPEG' %}" alt="Praise and Worship Ministry" loading="lazy">
+          <blockquote>&ldquo;Make a joyful noise unto the LORD, all ye lands. Serve the LORD with gladness: come before his presence with singing.&rdquo;<cite>PSALM 100:1&ndash;2</cite></blockquote>
+        </div>
+      </div>
+      <div class="rec-text reveal left">
+        <span class="kick">04 &middot; Worship Team</span>
+        <h3>Praise &amp; Worship Team</h3>
+        <p>Our singers and musicians lead the congregation into the presence of God each week. We serve with excellence and a humble heart, so that every song points people to Jesus.</p>
+        <ul class="min-list">
+          <li>Leading worship on Sundays and at special services</li>
+          <li>Regular rehearsals and training for voices and instruments</li>
+          <li>Open to anyone with a heart to worship</li>
+        </ul>
+        <div class="min-meta">
+          <div><b>Who</b><span>Singers and musicians</span></div>
+          <div><b>When</b><span>Sunday worship, weekly rehearsals</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="cta-band on-dark">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Karibu sana</div>
+      <h2 class="title">Pata Mahali Pako pakuhudumu</h2>
+      <p class="lead">Haujui wapi kuanza? Tembelea siku ya Jumapili, au tuma ujumbe sisi na tutakusaidia kuunganishwa.</p>
+    </div>
+    <div class="cta-grid">
+      <div class="cta-card reveal"><div class="cta-num">I</div><h3>Join a Ministry</h3><p>Tell us which ministry interests you and a leader will get in touch.</p><a href="/contact/" class="btn btn-primary">KARIBU</a></div>
+      <div class="cta-card reveal d1"><div class="cta-num">II</div><h3>Tembelea</h3><p>wassliana nasi kama  ungependa kuhudhuria ibada.</p><a href="/contact/" class="btn btn-outline">Tembelea</a></div>
+      <div class="cta-card reveal d2"><div class="cta-num">III</div><h3>Tuma Maombi</h3><p>Tuma maombi yako. Timu yetu ya maombi itakusaidia.</p><a href="/contact/" class="btn btn-outline">Huduma ya Maombi</a></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

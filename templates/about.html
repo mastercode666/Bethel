@@ -1,0 +1,296 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% comment %}
+  ABOUT PAGE  -  url: /about/
+  Book-reading layout: title page, table of contents, numbered chapters.
+{% endcomment %}
+
+{% block title %}About | Bethel Bible Church{% endblock %}
+{% block meta_description %}Learn more about Bethel Bible Church and our mission to grow in faith and connect with God and others. Karibu!{% endblock %}
+{% block header_class %}over-hero{% endblock %}
+
+{% block content %}
+
+<style>
+  /* About page (book layout). Colours fall back to the navy / gold / burgundy theme
+     if style.css does not define these variables. Move to style.css if you prefer. */
+  .book-page {
+    --c-navy: var(--navy, #14284b);
+    --c-gold: var(--gold, #b8933f);
+    --c-burgundy: var(--burgundy, #6d1f2c);
+    --c-ink: #2a2622;
+    --c-muted: #7a7164;
+    --c-desk: #efe7d4;
+    --c-paper: #fffdf7;
+    --c-line: #e2d8c0;
+    --serif: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
+    font-family: var(--serif);
+    color: var(--c-ink);
+  }
+
+  /* Reading progress line */
+  .read-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0;
+    background: var(--c-gold); z-index: 9999; transition: width .1s linear;
+  }
+
+  /* ---------- Title page ---------- */
+  .book-cover {
+    background: var(--c-navy);
+    color: #fff;
+    text-align: center;
+    padding: 7rem 1.5rem 4.5rem;
+    border-bottom: 4px solid var(--c-gold);
+  }
+  .book-cover .frame {
+    max-width: 640px; margin: 0 auto;
+    padding: 2.75rem 1.5rem;
+    border: 1px solid rgba(184, 147, 63, .6);
+    outline: 1px solid rgba(184, 147, 63, .3);
+    outline-offset: 8px;
+  }
+  .book-cover .small-caps {
+    display: block; font-size: .78rem; letter-spacing: .35em;
+    text-transform: uppercase; color: var(--c-gold); margin-bottom: 1.25rem;
+  }
+  .book-cover h1 {
+    font-family: var(--serif); font-weight: normal;
+    font-size: clamp(2rem, 5.5vw, 3.2rem); line-height: 1.2;
+    margin: 0; color: #fff;
+  }
+  .book-cover .orn { color: var(--c-gold); font-size: 1.3rem; letter-spacing: .5em; margin: 1.25rem 0; }
+  .book-cover p {
+    max-width: 30rem; margin: 0 auto; line-height: 1.8;
+    font-style: italic; color: #e6e9f1; font-size: 1.1rem;
+  }
+
+  /* ---------- Reading desk and page ---------- */
+  .book-desk { background: var(--c-desk); padding: 3rem 1rem 4.5rem; }
+  .book-sheet {
+    max-width: 780px; margin: 0 auto;
+    background: var(--c-paper);
+    padding: 4rem 4.5rem;
+    border: 1px solid var(--c-line);
+    box-shadow: 0 10px 40px rgba(60, 45, 20, .15), inset 0 0 60px rgba(184, 147, 63, .06);
+  }
+
+  /* ---------- Contents ---------- */
+  .contents { text-align: center; margin-bottom: 1rem; }
+  .contents h2 {
+    font-family: var(--serif); font-weight: normal; font-size: 1rem;
+    letter-spacing: .35em; text-transform: uppercase; color: var(--c-burgundy);
+    margin: 0 0 1.75rem;
+  }
+  .contents ol { list-style: none; margin: 0 auto; padding: 0; max-width: 520px; text-align: left; }
+  .contents li { margin: 0; }
+  .contents a {
+    display: flex; align-items: baseline; gap: .6rem;
+    padding: .65rem 0; text-decoration: none; color: var(--c-ink);
+    font-size: 1.1rem;
+  }
+  .contents a:hover .c-title { color: var(--c-burgundy); }
+  .contents .c-num { color: var(--c-gold); font-variant: small-caps; letter-spacing: .08em; min-width: 3.2rem; }
+  .contents .c-title { white-space: nowrap; transition: color .2s; }
+  .contents .c-dots { flex: 1; border-bottom: 2px dotted var(--c-line); transform: translateY(-.25em); }
+  .contents .c-sub { color: var(--c-muted); font-style: italic; font-size: .95rem; white-space: nowrap; }
+
+  /* ---------- Ornament divider ---------- */
+  .ornament { text-align: center; color: var(--c-gold); letter-spacing: .6em; margin: 3rem 0; font-size: 1.1rem; }
+  .ornament::before { content: "\2766"; letter-spacing: 0; }
+
+  /* ---------- Chapters ---------- */
+  .chapter { scroll-margin-top: 6rem; }
+  .chapter-head { text-align: center; margin-bottom: 2rem; }
+  .chapter-num {
+    display: block; font-size: .8rem; letter-spacing: .35em;
+    text-transform: uppercase; color: var(--c-burgundy); margin-bottom: .75rem;
+  }
+  .chapter-head h2 {
+    font-family: var(--serif); font-weight: normal; color: var(--c-navy);
+    font-size: clamp(1.5rem, 3.6vw, 2.1rem); line-height: 1.3; margin: 0;
+  }
+  .chapter-head .sub {
+    display: block; margin-top: .6rem; font-style: italic; color: var(--c-muted);
+  }
+  .chapter-head .rule { width: 60px; height: 2px; background: var(--c-gold); margin: 1.25rem auto 0; }
+
+  .chapter p {
+    font-size: 1.15rem; line-height: 1.95; text-align: justify;
+    hyphens: auto; -webkit-hyphens: auto; margin: 0 0 1.1rem;
+    text-indent: 1.6em;
+  }
+  .chapter p.opening { text-indent: 0; }
+  .chapter p.opening::first-letter {
+    float: left; font-size: 4.3rem; line-height: .82;
+    padding: .35rem .6rem 0 0; color: var(--c-burgundy);
+  }
+  .chapter p.closing-note {
+    text-indent: 0; margin-top: 1.5rem; padding-top: 1.25rem;
+    border-top: 1px solid var(--c-line); font-style: italic; color: var(--c-muted);
+  }
+
+  .to-top { text-align: center; margin-top: 1.5rem; }
+  .to-top a {
+    font-size: .78rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--c-muted); text-decoration: none; border-bottom: 1px solid var(--c-line);
+    padding-bottom: 2px;
+  }
+  .to-top a:hover { color: var(--c-burgundy); border-color: var(--c-burgundy); }
+
+  /* ---------- Closing ---------- */
+  .book-end { text-align: center; }
+  .book-end .fin {
+    font-size: .85rem; letter-spacing: .4em; text-transform: uppercase; color: var(--c-gold);
+    margin-bottom: 1rem;
+  }
+  .book-end p { font-style: italic; color: var(--c-muted); margin: 0 0 1.5rem; line-height: 1.8; }
+  .book-end a.btn {
+    display: inline-block; padding: .85rem 2.2rem; background: var(--c-navy); color: #fff;
+    text-decoration: none; font-size: .8rem; letter-spacing: .2em; text-transform: uppercase;
+    border: 1px solid var(--c-navy); transition: background .2s, border-color .2s;
+  }
+  .book-end a.btn:hover { background: var(--c-burgundy); border-color: var(--c-burgundy); }
+
+  @media (max-width: 640px) {
+    .book-desk { padding: 1.25rem .5rem 3rem; }
+    .book-sheet { padding: 2.25rem 1.4rem; }
+    .chapter p { text-align: left; font-size: 1.08rem; line-height: 1.85; }
+    .chapter p.opening::first-letter { font-size: 3.6rem; }
+    .contents .c-sub { display: none; }
+    .book-cover { padding-top: 6rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+</style>
+
+<div class="read-progress" id="readProgress" aria-hidden="true"></div>
+
+<div class="book-page">
+
+  <!-- ================= TITLE PAGE ================= -->
+  <section class="book-cover">
+    <div class="frame">
+      <span class="small-caps">Karibu</span>
+      <h1>About Bethel Bible Church</h1>
+      <div class="orn" aria-hidden="true">&#10022; &#10022; &#10022;</div>
+      <p>Welcome to Bethel Bible Church! We are a community of believers dedicated to growing in faith and connecting with God and each other.</p>
+    </div>
+  </section>
+
+  <!-- ================= READING DESK ================= -->
+  <div class="book-desk">
+    <div class="book-sheet">
+
+      <!-- Contents -->
+      <nav class="contents" id="contents" aria-label="Contents">
+        <h2>Contents</h2>
+        <ol>
+          <li><a href="#vision"><span class="c-num">I</span><span class="c-title">Our Vision</span><span class="c-dots"></span><span class="c-sub">A Beacon of Hope</span></a></li>
+          <li><a href="#mission"><span class="c-num">II</span><span class="c-title">Our Mission</span><span class="c-dots"></span><span class="c-sub">Serving in Love</span></a></li>
+          <li><a href="#history"><span class="c-num">III</span><span class="c-title">Our History</span><span class="c-dots"></span><span class="c-sub">A Legacy of Faith</span></a></li>
+          <li><a href="#leadership"><span class="c-num">IV</span><span class="c-title">Leadership Team</span><span class="c-dots"></span><span class="c-sub">Faithful Leaders</span></a></li>
+        </ol>
+      </nav>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <!-- Chapter I -->
+      <article class="chapter" id="vision">
+        <header class="chapter-head">
+          <span class="chapter-num">Chapter I</span>
+          <h2>To Be a Beacon of Hope</h2>
+          <span class="sub">Our Vision</span>
+          <div class="rule"></div>
+        </header>
+        <p class="opening">Bethel Bible Church is a place where individuals and families can grow in their faith, connect with God, and build meaningful relationships within the community. We welcome everyone to join us on this journey of spiritual growth.</p>
+        <div class="to-top"><a href="#contents">Back to contents</a></div>
+      </article>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <!-- Chapter II -->
+      <article class="chapter" id="mission">
+        <header class="chapter-head">
+          <span class="chapter-num">Chapter II</span>
+          <h2 lang="sw">Kutumika kwa Mungu na kueneza upendo wa Kristo</h2>
+          <span class="sub">Our Mission</span>
+          <div class="rule"></div>
+        </header>
+        <p class="opening">Our mission is to serve God and glorify His name through worship, teaching, and community outreach. We strive to create an environment where everyone can experience the love of Christ and grow in their spiritual journey.</p>
+        <div class="to-top"><a href="#contents">Back to contents</a></div>
+      </article>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <!-- Chapter III -->
+      <article class="chapter" id="history">
+        <header class="chapter-head">
+          <span class="chapter-num">Chapter III</span>
+          <h2>A Legacy of Faith</h2>
+          <span class="sub" lang="sw">Historia Yetu</span>
+          <div class="rule"></div>
+        </header>
+
+        <p class="opening" lang="sw">Limeanzishwa mwaka 2016, Bethel Bible Church limekua msingi wa imani na upendo. Pia limetokana na chachu ya kutaka kuwagusa watu mbalimbali katika jamii kubwa ukanda wa kusini mwa Tanzania.</p>
+
+        <p lang="sw">Tumebarikiwa kushuhudia watu wengi kwa ajili ya huduma ya kiroho na kiimani, na pia kwa ajili ya huduma za kijamii.</p>
+
+        <p lang="sw">Tumepata fursa ya kushirikiana na makanisa mengine, mashirika ya kijamii, na jamii za karibu ili kueneza upendo wa Kristo.</p>
+
+        <p lang="sw">Tumefanya kazi kwa bidii kuhakikisha kuwa kila mtu anapata nafasi ya kushiriki katika huduma za kanisa na kupata msaada wa kiroho.</p>
+
+        <p lang="sw">Tumefanikisha shughuli mbalimbali za kijamii kama vile misaada kwa maskini, elimu ya dini, na mafunzo ya kiroho kwa vijana na familia.</p>
+
+        <p class="closing-note">We are grateful for the support of our members and the guidance of our leadership team, who have helped shape Bethel Bible Church into the vibrant community it is today.</p>
+        <div class="to-top"><a href="#contents">Back to contents</a></div>
+      </article>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <!-- Chapter IV -->
+      <article class="chapter" id="leadership">
+        <header class="chapter-head">
+          <span class="chapter-num">Chapter IV</span>
+          <h2>Guided by Faithful Leaders</h2>
+          <span class="sub">Leadership Team</span>
+          <div class="rule"></div>
+        </header>
+        <p class="opening">Our leadership team is composed of dedicated individuals who are passionate about guiding our congregation in their spiritual growth. They provide vision, support, and encouragement to help us fulfill our mission.</p>
+        <div class="to-top"><a href="#contents">Back to contents</a></div>
+      </article>
+
+      <div class="ornament" aria-hidden="true"></div>
+
+      <!-- Closing -->
+      <footer class="book-end">
+        <div class="fin">Karibu</div>
+        <p>Every story is still being written. We would be glad to have you in the next chapter.</p>
+        <a class="btn" href="{% url 'contact' %}">Contact Us</a>
+      </footer>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Thin reading-progress line at the top of the page
+  (function () {
+    var bar = document.getElementById('readProgress');
+    if (!bar) return;
+    var ticking = false;
+    function update() {
+      var h = document.documentElement;
+      var max = h.scrollHeight - h.clientHeight;
+      bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+{% endblock %}

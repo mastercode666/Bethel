@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% comment %}
+  Save as: templates/admin/base_site.html  (in your project's templates folder)
+  Loads the classic Bethel admin theme on every admin page, including login.
+{% endcomment %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/bethel_admin.css' %}">
+{% endblock %}
